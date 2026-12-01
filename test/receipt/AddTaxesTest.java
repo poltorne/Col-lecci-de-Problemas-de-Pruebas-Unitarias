@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
 
-class EmptyReceiptTest {
+class AddTaxesTest {
 
     private Receipt receipt;
 
