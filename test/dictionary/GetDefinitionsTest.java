@@ -16,7 +16,7 @@ class GetDefinitionsTest {
     }
 
     @Test
-    void testOneDefinition() throws NotDefinedException {
+    void testOneDefinition() throws NotDefinedException, AlreadyDefinedException {
 
         // Preparació
         dictionary.defineWord("gat", "Animal mamífer");
@@ -29,7 +29,7 @@ class GetDefinitionsTest {
     }
 
     @Test
-    void testMultipleDefinitions() throws NotDefinedException {
+    void testMultipleDefinitions() throws NotDefinedException, AlreadyDefinedException {
 
         // Preparació
         dictionary.defineWord("gat", "Animal mamífer");
@@ -46,7 +46,7 @@ class GetDefinitionsTest {
     }
 
     @Test
-    void testWordNotDefined() {
+    void testWordNotDefined() throws AlreadyDefinedException {
 
         // Preparació
         dictionary.defineWord("gat", "Animal mamífer");

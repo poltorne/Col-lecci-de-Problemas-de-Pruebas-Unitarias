@@ -50,6 +50,10 @@ public class Merger {
 
     private void validateList(List<Integer> list) {
 
+        if (list == null) {
+            throw new IllegalArgumentException("Null list");
+        }
+
         for (int i = 1; i < list.size(); i++) {
 
             if (list.get(i) <= list.get(i - 1)) {

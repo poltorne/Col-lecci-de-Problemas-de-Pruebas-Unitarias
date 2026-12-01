@@ -15,7 +15,7 @@ class DefineWordTest {
     }
 
     @Test
-    void testNewWord() throws NotDefinedException {
+    void testNewWord() throws NotDefinedException, AlreadyDefinedException {
 
         // Activació
         dictionary.defineWord("gat", "Animal mamífer");
@@ -25,5 +25,58 @@ class DefineWordTest {
                 List.of("Animal mamífer"),
                 dictionary.getDefinitions("gat")
         );
+    }
+
+    @Test
+    void testNewDefinitionForExistingWord() throws NotDefinedException, AlreadyDefinedException {
+
+        // Preparació
+        dictionary.defineWord("gat", "Animal mamífer");
+
+        // Activació
+        dictionary.defineWord("gat", "Animal domèstic");
+
+        // Comprovació
+        assertEquals(
+                List.of("Animal mamífer", "Animal domèstic"),
+                dictionary.getDefinitions("gat")
+        );
+    }
+
+    @Test
+    void testSameDefinitionForDifferentWords() throws NotDefinedException, AlreadyDefinedException {
+
+        // Activació
+        dictionary.defineWord("gat", "Animal domèstic");
+        dictionary.defineWord("gos", "Animal domèstic");
+
+        // Comprovació
+        assertEquals(List.of("Animal domèstic"), dictionary.getDefinitions("gat"));
+        assertEquals(List.of("Animal domèstic"), dictionary.getDefinitions("gos"));
+    }
+
+    @Test
+    void testRepeatedDefinition() throws AlreadyDefinedException {
+
+        // Preparació
+        dictionary.defineWord("gat", "Animal mamífer");
+
+        // Activació i comprovació
+        assertThrows(AlreadyDefinedException.class,
+                () -> dictionary.defineWord("gat", "Animal mamífer"));
+    }
+
+    @Test
+    void testRepeatedDefinitionIsNotAdded() throws NotDefinedException, AlreadyDefinedException {
+
+        // Preparació
+        dictionary.defineWord("gat", "Animal mamífer");
+
+        // Activació
+        assertThrows(AlreadyDefinedException.class,
+                () -> dictionary.defineWord("gat", "Animal mamífer"));
+
+        // Comprovació
+        assertEquals(List.of("Animal mamífer"), dictionary.getDefinitions("gat"));
     }
 }

@@ -7,10 +7,15 @@ public class DictionaryImpl implements Dictionary {
     private Map<String, List<String>> words = new HashMap<>();
 
     @Override
-    public void defineWord(String word, String definition) {
+    public void defineWord(String word, String definition)
+            throws AlreadyDefinedException {
 
         if (!words.containsKey(word)) {
             words.put(word, new ArrayList<>());
+        }
+
+        if (words.get(word).contains(definition)) {
+            throw new AlreadyDefinedException("Definition already defined");
         }
 
         words.get(word).add(definition);

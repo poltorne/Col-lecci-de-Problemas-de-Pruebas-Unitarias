@@ -59,4 +59,26 @@ class MergeSortedExceptionTest {
                 )
         );
     }
+
+    @Test
+    void testFirstListNull() {
+
+        assertThrows(IllegalArgumentException.class,
+                () -> merger.mergeSorted(
+                        null,
+                        List.of(1, 2)
+                )
+        );
+    }
+
+    @Test
+    void testSecondListNull() {
+
+        assertThrows(IllegalArgumentException.class,
+                () -> merger.mergeSorted(
+                        List.of(1, 2),
+                        null
+                )
+        );
+    }
 }
