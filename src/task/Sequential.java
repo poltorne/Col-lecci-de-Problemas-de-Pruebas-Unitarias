@@ -1,6 +1,6 @@
 package task;
 
-public class Secuential extends Composed implements Task{
+public class Sequential extends Composed implements Task{
 
     @Override
     public int durationInDays(){
