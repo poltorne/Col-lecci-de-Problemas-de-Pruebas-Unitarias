@@ -28,7 +28,6 @@ public class Receipt {
         BigDecimal totalTaxes = total.multiply(percent);
         total = total.add(totalTaxes);
 
-
     }
 
     public BigDecimal getTotal(){
