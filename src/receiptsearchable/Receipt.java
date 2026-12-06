@@ -2,35 +2,46 @@ package receiptsearchable;
 
 import java.math.BigDecimal;
 
+import static java.lang.Boolean.FALSE;
+import static java.lang.Boolean.TRUE;
+
 public class Receipt {
 
-    private ProductsDB db;
+    //DECLARAR ATRIBUTS
     private BigDecimal total;
     private boolean closed;
+    private ProductsDB productsDB;
 
-    public Receipt(ProductsDB db){
-        this.db = db;
+    //CONSTRUCTOR
+    public Receipt(ProductsDB productsDB) {
+        // Inicialitzar total
         total = BigDecimal.ZERO;
-        closed = false;
+        // Inicialitzar closed
+        closed = FALSE;
+        // Assignar productsDB
+        this.productsDB = productsDB;
     }
 
-    public void addLine(String productID, int numUnits) throws IsClosedException, DoesNotExistException
-    {
-        if (closed) throw new IsClosedException("El Receipt esta cerrado");
+    public void addLine(String productID, int numUnits) throws IsClosedException, DoesNotExistException{
+        //DECLAREM EXCEPCIONS
+        if (closed) throw new IsClosedException("El rebut está tancat");
 
-        BigDecimal price = db.getPrice(productID);
-        //sin acabar
-
+        BigDecimal productPrice = productsDB.getPrice(productID);
+        BigDecimal toAdd =BigDecimal.valueOf(numUnits).multiply(productPrice);
+        //BigDecimal és immutable i per tant hem de reassignar el valor
+        total = total.add(toAdd);
     }
 
-    public void addTaxes(BigDecimal percent) throws IsClosedException
-    {
+    public void addTaxes(BigDecimal percent) throws IsClosedException{
+        //DECLAREM EXCEPCIONS
+        if (closed) throw new IsClosedException("El rebut está tancat");
 
+        BigDecimal toAdd = percent.multiply(total).divide(BigDecimal.valueOf(100));
+        total = total.add(toAdd);
+        closed = TRUE;
     }
 
-    public BigDecimal getTotal()
-    {
-
+    public BigDecimal getTotal(){
+        return total;
     }
-
 }

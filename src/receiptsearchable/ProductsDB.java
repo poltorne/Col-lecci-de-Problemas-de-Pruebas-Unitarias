@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public interface ProductsDB {
 
-    BigDecimal getPrice(String productId) throws DoesNotExistException;
+    BigDecimal getPrice(String productID)
+            throws DoesNotExistException;
 
 }

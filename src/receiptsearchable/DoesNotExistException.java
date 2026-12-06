@@ -1,9 +1,8 @@
 package receiptsearchable;
 
-public class DoesNotExistException extends Exception{
+public class DoesNotExistException extends Exception {
 
-    public DoesNotExistException(String message){
+    public DoesNotExistException(String message) {
         super(message);
     }
-
 }
