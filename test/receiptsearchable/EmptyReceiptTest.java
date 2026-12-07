@@ -38,4 +38,14 @@ public class EmptyReceiptTest {
         assertEquals(BigDecimal.valueOf(0), total);
     }
 
+    @Test
+    public void testInexistentProduct(){
+        assertThrows( DoesNotExistException.class , () -> receipt.addLine("P999", 2) );
+
+        // comprovar que no ha modificat res
+        BigDecimal expectedTotal = BigDecimal.ZERO;
+        BigDecimal actualTotal = receipt.getTotal();
+        assertEquals(0, expectedTotal.compareTo(actualTotal));
+    }
+
 }
