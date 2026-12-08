@@ -7,6 +7,7 @@ public class Cell {
     private Randomizer randomizer;
     public  Cell(){
         this.state = State.EMPTY;
+        this.randomizer = new RealRandomizer();
     }
 
     public State getState(){
