@@ -33,6 +33,4 @@ public class Receipt {
     public BigDecimal getTotal(){
         return total;
     }
-
-
 }
