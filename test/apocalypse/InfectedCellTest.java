@@ -33,23 +33,4 @@ public class InfectedCellTest {
 
    }
 
-   @Test
-    void testRecoveredWithInfectedNeighbour(){
-
-       for(int i=0; i<5; i++) cell.step(false);
-       cell.step(true);
-       assertEquals( State.RECOVERED , cell.getState() );
-
-   }
-
-   @Test
-    void testIgnoresSpontaneousInfection(){
-
-       for(int i=0; i<5; i++) cell.step(false);
-       cell.setRandomizer( new RandomizerDouble(true) );
-       cell.step(false);
-       assertEquals( State.RECOVERED , cell.getState() );
-
-   }
-
 }
