@@ -12,7 +12,9 @@ public class GetTotalTest {
     private Receipt receipt;
 
     @BeforeEach
-    void setUp(){ receipt = new Receipt(); }
+    void setUp(){
+        receipt = new Receipt();
+    }
 
     @Test
     void testEmptyReceipt() throws IsClosedException {
