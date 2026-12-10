@@ -1,10 +1,7 @@
 package receiptprintable;
 
-import java.math.BigDecimal;
-
 public interface ProductsDB {
 
-    BigDecimal getPrice(String productID)
-            throws DoesNotExistException;
+    ProductDTO getProduct(String productID) throws DoesNotExistException;
 
 }

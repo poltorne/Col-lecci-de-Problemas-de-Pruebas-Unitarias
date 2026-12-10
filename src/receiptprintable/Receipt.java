@@ -1,51 +1,71 @@
 package receiptprintable;
 
-import receiptsearchable.DoesNotExistException;
-import receiptsearchable.IsClosedException;
-import receiptsearchable.ProductsDB;
-
 import java.math.BigDecimal;
-
-import static java.lang.Boolean.FALSE;
-import static java.lang.Boolean.TRUE;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Receipt {
 
-    //DECLARAR ATRIBUTS
     private BigDecimal total;
     private boolean closed;
-    private receiptsearchable.ProductsDB productsDB;
+    private ProductsDB productsDB;
+    private ReceiptPrinter printer;
+    private List<ProductDTO> products;
+    private List<Integer> quantities;
+    private BigDecimal taxes;
 
-    //CONSTRUCTOR
-    public Receipt(ProductsDB productsDB) {
-        // Inicialitzar total
+    public Receipt(ProductsDB productsDB, ReceiptPrinter printer){
         total = BigDecimal.ZERO;
-        // Inicialitzar closed
-        closed = FALSE;
-        // Assignar productsDB
+        closed = false;
         this.productsDB = productsDB;
+        this.printer = printer;
+        products = new ArrayList<>();
+        quantities = new ArrayList<>();
+        taxes = BigDecimal.ZERO;
     }
 
-    public void addLine(String productID, int numUnits) throws receiptsearchable.IsClosedException, DoesNotExistException {
-        //DECLAREM EXCEPCIONS
-        if (closed) throw new receiptsearchable.IsClosedException("El rebut está tancat");
+    public void addLine(String productID, int numUnits) throws IsClosedException, DoesNotExistException{
 
-        BigDecimal productPrice = productsDB.getPrice(productID);
-        BigDecimal toAdd =BigDecimal.valueOf(numUnits).multiply(productPrice);
-        //BigDecimal és immutable i per tant hem de reassignar el valor
-        total = total.add(toAdd);
+        if (closed) throw new IsClosedException("El rebut està tancat");
+
+        ProductDTO product = productsDB.getProduct(productID);
+
+        BigDecimal numUnitsB = BigDecimal.valueOf(numUnits);
+        BigDecimal productPrice = product.getPrice();
+        total = total.add( productPrice.multiply(numUnitsB) );
+
+        products.add(product);
+        quantities.add(numUnits);
+
     }
 
-    public void addTaxes(BigDecimal percent) throws receiptsearchable.IsClosedException {
-        //DECLAREM EXCEPCIONS
-        if (closed) throw new IsClosedException("El rebut está tancat");
+    public void addTaxes(BigDecimal percent) throws IsClosedException{
 
-        BigDecimal toAdd = percent.multiply(total).divide(BigDecimal.valueOf(100));
-        total = total.add(toAdd);
-        closed = TRUE;
+        if (closed) throw new IsClosedException("El rebut està tancat");
+
+        taxes = total.multiply(  percent.divide(BigDecimal.valueOf(100))  );
+        total = total.add(taxes);
+
+        closed = true;
     }
 
-    public BigDecimal getTotal(){
-        return total;
+    public void printReceipt() throws DoesNotExistException, IsNotClosedException{
+
+        if (!closed) throw new IsNotClosedException("El rebut no està tancat");
+
+        printer.init();
+
+        for ( int i = 0; i < products.size(); i++){
+            printer.addProduct(
+                    products.get(i).getDescription(),
+                    quantities.get(i),
+                    products.get(i).getPrice()
+            );
+        }
+
+        printer.addTaxes(taxes);
+        printer.print(total);
+
     }
+
 }
